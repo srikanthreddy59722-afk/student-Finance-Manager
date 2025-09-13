@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Finance Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<style>
+    /* index.css - Student Finance Manager */
+
+    /* Color palette */
+    :root {
+        --bg: #0b1020;
+        --card: #141a33;
+        --text: #e9edf7;
+        --muted: #9fb0d1;
+        --primary: #5b8cff;
+        --warn: #ffb020;
+        --danger: #ff5577;
+        --success: #30c48d;
+    }
+
+    /* Global reset */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+        background: radial-gradient(1200px 800px at 80% -20%, #1b2552, transparent 60%), var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px;
+    }
+
+    h1,
+    h2,
+    h3 {
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        color: var(--text);
+    }
+
+    h3 {
+        font-size: 1rem;
+        color: var(--muted);
+        font-weight: 600;
+    }
+
+    p {
+        color: var(--muted);
+        margin-bottom: 16px;
+    }
+
+    /* Cards */
+    .card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 16px;
+        margin: 14px 0;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Forms & grids */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+    }
+
+    .grid label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        grid-column: span 2;
+    }
+
+    .grid button {
+        align-self: end;
+        grid-column: span 1;
+        height: 40px;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    input,
+    select,
+    button {
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 0 10px;
+    }
+
+    input::placeholder {
+        color: #9bb0dd;
+    }
+
+    button {
+        cursor: pointer;
+        border: none;
+        font-weight: 600;
+    }
+
+    .primary {
+        background: var(--primary);
+        color: white;
+    }
+
+    .secondary {
+        background: #263156;
+        color: #cfe0ff;
+    }
+
+    /* Alerts */
+    .alerts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .badge {
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .badge.warn {
+        background: rgba(255, 176, 32, 0.15);
+        color: #ffd488;
+        border: 1px solid rgba(255, 176, 32, 0.4);
+    }
+
+    .badge.danger {
+        background: rgba(255, 85, 119, 0.15);
+        color: #ffb3c1;
+        border: 1px solid rgba(255, 85, 119, 0.4);
+    }
+
+    .badge.success {
+        background: rgba(48, 196, 141, 0.15);
+        color: #9de6cb;
+        border: 1px solid rgba(48, 196, 141, 0.4);
+    }
+
+    /* Stats cards */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .stat {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .stat span {
+        font-size: 20px;
+        font-weight: 700;
+        display: block;
+    }
+
+    .stat small {
+        color: var(--muted);
+    }
+
+    /* Progress bar */
+    .progress {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 999px;
+        height: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        margin-bottom: 8px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #66a3ff, #3d79ff);
+        text-align: center;
+        font-size: 11px;
+        line-height: 14px;
+        color: var(--text);
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+    }
+
+    td:last-child {
+        text-align: right;
+    }
+
+    .action {
+        background: rgba(255, 255, 255, 0.07);
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: var(--text);
+    }
+</style>
+
+<body>
+    <header class="container">
+        <h1>Student Finance Manager</h1>
+        <p>Automated categorization • Predictive analysis • Goals • Budget alerts • Dashboard</p>
+    </header>
+
+    <main class="container">
+        <section id="alerts" class="card">
+            <h2>Budget Alerts</h2>
+            <div id="alertsList" class="alerts"></div>
+        </section>
+
+        <section class="card">
+            <h2>Add Transaction</h2>
+            <form id="txForm" class="grid">
+                <label>
+                    Description
+                    <input id="txDesc" type="text" placeholder="e.g., Starbucks Latte" required />
+                </label>
+                <label>
+                    Amount
+                    <input id="txAmount" type="number" step="0.01" placeholder="e.g., 4.50" required />
+                </label>
+                <label>
+                    Date
+                    <input id="txDate" type="date" />
+                </label>
+                <label>
+                    Category (auto if empty)
+                    <input id="txCategory" type="text" placeholder="leave blank for auto" />
+                </label>
+                <label>
+                    Type
+                    <select id="txType">
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary">Add</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Budgets</h2>
+            <form id="budgetForm" class="grid">
+                <label>Food <input id="budgetFood" type="number" step="0.01" placeholder="e.g., 200" /></label>
+                <label>Transport <input id="budgetTransport" type="number" step="0.01"
+                        placeholder="e.g., 100" /></label>
+                <label>Rent <input id="budgetRent" type="number" step="0.01" placeholder="e.g., 500" /></label>
+                <label>Shopping <input id="budgetShopping" type="number" step="0.01" placeholder="e.g., 150" /></label>
+                <button type="submit" class="secondary">Save Budgets</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Goal Tracking</h2>
+            <form id="goalForm" class="grid">
+                <label>Goal Name <input id="goalName" type="text" placeholder="e.g., New Laptop" /></label>
+                <label>Goal Amount <input id="goalAmount" type="number" step="0.01" placeholder="e.g., 1000" /></label>
+                <button type="submit" class="secondary">Save Goal</button>
+            </form>
+            <div id="goalProgressWrap">
+                <div class="progress">
+                    <div id="goalBar" class="progress-bar" style="width:0%">0%</div>
+                </div>
+                <p id="goalStatus">No goal set yet.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Predictive Analytics Dashboard</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Spending History & 7-Day Forecast</h3>
+                    <canvas id="lineHistoryForecast" height="140"></canvas>
+                </div>
+                <div>
+                    <h3>Expenses by Category</h3>
+                    <canvas id="doughnutByCategory" height="140"></canvas>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat"><span id="statIncome">₹0</span><small>Total Income (Month)</small></div>
+                <div class="stat"><span id="statExpense">₹0</span><small>Total Expense (Month)</small></div>
+                <div class="stat"><span id="statSavings">₹0</span><small>Estimated Savings</small></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Transactions</h2>
+            <table id="txTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="txBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="container">
+        <small>Client-only demo. Replace heuristics with ML service later.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
